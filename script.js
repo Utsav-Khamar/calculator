@@ -36,12 +36,15 @@ for (let button of buttons) {
 
 function display(e) {
 
-    if (e.target.classList.contains('number') || e.target.classList.contains('operation')) {
+    if (e.target.classList.contains('number') || e.target.classList.contains('operation') || e.target.classList.contains('decimal-point')) {
 
         if (e.target.classList.contains('number')) {
+            // if topmost element in stack is number
             if (isLastElementDigit) {
+                // concat the latest number from input to the topmost number in stack
                 expression[expression.length - 1] += e.target.textContent;
             }
+            // if topmost element in stack is operation
             else {
                 expression.push(e.target.textContent);
                 isLastElementDigit = true;
@@ -50,16 +53,24 @@ function display(e) {
         }
 
         else if (e.target.classList.contains('operation')) {
-            //if current element in stack is operation
+            //if topmost element in stack is operation
             if (isLastElementOperation) {
                 //Replace the last operation choice with the latest choice
                 expression[expression.length - 1] = e.target.textContent;
             }
-            // if current element in stack is number
+            // if topmost element in stack is number
             else {
                 expression.push(e.target.textContent);
                 isLastElementDigit = false;
                 isLastElementOperation = true;
+            }
+        }
+
+        else if (e.target.classList.contains('decimal-point')) {
+            if (isLastElementDigit) {
+                if (!expression[expression.length - 1].includes('.')) {
+                    expression[expression.length - 1] += e.target.textContent;
+                }
             }
         }
 
@@ -68,6 +79,7 @@ function display(e) {
         for (let element of expression) {
             history.textContent += element;
         }
+        console.log(expression);
     }
 
 }
