@@ -24,62 +24,107 @@ let buttons = document.querySelectorAll('button');
 let expression = [];
 let isLastElementDigit = false;
 let isLastElementOperation = false;
-
+let resetExpression = false;
 for (let button of buttons) {
     button.addEventListener('click', display);
 }
 
 
+function evaluateExpression() {
+    let firstElement = parseFloat(expression[0]);
+    let secondElement = parseFloat(expression[2]);
+    let operation = expression[1];
+    let answer;
 
+    switch (operation) {
+        case '+':
+            answer = add(firstElement, secondElement);
+            break;
+        case '-':
+            answer = subtract(firstElement, secondElement);
+            break;
+        case '/':
+            answer = divide(firstElement, secondElement);
+            break;
+        case '*':
+            answer = multiply(firstElement, secondElement);
+            break;
+        default:
+        // Optional: Code to run if no cases match
+    }
+    answer = answer + ""; // Convert to strings
+    expression.splice(0, 3);
+    expression.unshift(answer);
+}
 
 
 
 function display(e) {
 
-    if (e.target.classList.contains('number') || e.target.classList.contains('operation') || e.target.classList.contains('decimal-point')) {
+    if (e.target.classList.contains('number')) {
+        // if topmost element in stack is number
+        if (isLastElementDigit) {
+            // concat the latest number from input to the topmost number in stack
+            expression[expression.length - 1] += e.target.textContent;
+        }
+        // if topmost element in stack is operation
+        else {
+            expression.push(e.target.textContent);
+            isLastElementDigit = true;
+            isLastElementOperation = false;
+        }
+    }
 
-        if (e.target.classList.contains('number')) {
-            // if topmost element in stack is number
-            if (isLastElementDigit) {
-                // concat the latest number from input to the topmost number in stack
+    else if (e.target.classList.contains('operation')) {
+        //if topmost element in stack is operation
+        if (isLastElementOperation) {
+            //Replace the last operation choice with the latest choice
+            expression[expression.length - 1] = e.target.textContent;
+        }
+        // if topmost element in stack is number
+        else {
+            expression.push(e.target.textContent);
+            isLastElementDigit = false;
+            isLastElementOperation = true;
+        }
+    }
+
+    else if (e.target.classList.contains('decimal-point')) {
+        if (isLastElementDigit) {
+            if (!expression[expression.length - 1].includes('.')) {
                 expression[expression.length - 1] += e.target.textContent;
             }
-            // if topmost element in stack is operation
-            else {
-                expression.push(e.target.textContent);
-                isLastElementDigit = true;
-                isLastElementOperation = false;
-            }
         }
-
-        else if (e.target.classList.contains('operation')) {
-            //if topmost element in stack is operation
-            if (isLastElementOperation) {
-                //Replace the last operation choice with the latest choice
-                expression[expression.length - 1] = e.target.textContent;
-            }
-            // if topmost element in stack is number
-            else {
-                expression.push(e.target.textContent);
-                isLastElementDigit = false;
-                isLastElementOperation = true;
-            }
-        }
-
-        else if (e.target.classList.contains('decimal-point')) {
-            if (isLastElementDigit) {
-                if (!expression[expression.length - 1].includes('.')) {
-                    expression[expression.length - 1] += e.target.textContent;
-                }
-            }
-        }
-
-        currentInput.textContent = expression[expression.length - 1];
-        history.textContent = null;
-        for (let element of expression) {
-            history.textContent += element;
-        }
-        console.log(expression);
     }
+
+    else if (e.target.classList.contains('equals')) {
+        if (expression.length === 3) {
+            evaluateExpression();
+        }
+        else {
+            currentInput.textContent = expression[0];
+            history.textContent = expression[0];
+        }
+        resetExpression = true;
+    }
+
+    if (expression.length > 3) {
+        evaluateExpression();
+    }
+    currentInput.textContent = expression[expression.length - 1];
+    history.textContent = null;
+    for (let element of expression) {
+        history.textContent += element;
+    }
+
+    if (resetExpression) {
+        expression.length = 0;
+        isLastElementDigit = false;
+        isLastElementOperation = false;
+        resetExpression = false;
+    }
+
+    console.log(expression);
+
 
 }
