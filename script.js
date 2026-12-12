@@ -64,8 +64,14 @@ function display(e) {
     if (e.target.classList.contains('number')) {
         // if topmost element in stack is number
         if (isLastElementDigit) {
-            // concat the latest number from input to the topmost number in stack
-            expression[expression.length - 1] += e.target.textContent;
+            if (resetExpression) {
+                expression[expression.length - 1] = e.target.textContent;
+                resetExpression = false;
+            }
+            else {
+                // concat the latest number from input to the topmost number in stack
+                expression[expression.length - 1] += e.target.textContent;
+            }
         }
         // if topmost element in stack is operation
         else {
@@ -76,17 +82,21 @@ function display(e) {
     }
 
     else if (e.target.classList.contains('operation')) {
-        //if topmost element in stack is operation
-        if (isLastElementOperation) {
-            //Replace the last operation choice with the latest choice
-            expression[expression.length - 1] = e.target.textContent;
+        resetExpression = false;
+        if (expression.length > 0) {
+            //if topmost element in stack is operation
+            if (isLastElementOperation) {
+                //Replace the last operation choice with the latest choice
+                expression[expression.length - 1] = e.target.textContent;
+            }
+            // if topmost element in stack is number
+            else {
+                expression.push(e.target.textContent);
+                isLastElementDigit = false;
+                isLastElementOperation = true;
+            }
         }
-        // if topmost element in stack is number
-        else {
-            expression.push(e.target.textContent);
-            isLastElementDigit = false;
-            isLastElementOperation = true;
-        }
+
     }
 
     else if (e.target.classList.contains('decimal-point')) {
@@ -117,12 +127,6 @@ function display(e) {
         history.textContent += element;
     }
 
-    if (resetExpression) {
-        expression.length = 0;
-        isLastElementDigit = false;
-        isLastElementOperation = false;
-        resetExpression = false;
-    }
 
     console.log(expression);
 
