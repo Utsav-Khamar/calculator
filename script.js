@@ -101,9 +101,18 @@ function display(e) {
 
     else if (e.target.classList.contains('decimal-point')) {
         if (isLastElementDigit) {
-            if (!expression[expression.length - 1].includes('.')) {
+            if (resetExpression) {
+                expression[expression.length - 1] = '0' + e.target.textContent;
+                resetExpression = false;
+            }
+            else if (!expression[expression.length - 1].includes('.')) {
                 expression[expression.length - 1] += e.target.textContent;
             }
+        }
+        else {
+            expression.push('0' + e.target.textContent);
+            isLastElementDigit = true;
+            isLastElementOperation = false;
         }
     }
 
