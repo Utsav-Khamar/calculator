@@ -21,8 +21,8 @@ let currentInput = document.querySelector('.display');
 let history = document.querySelector('.history');
 let buttons = document.querySelectorAll('button');
 
-let expression = [];
-let isLastElementDigit = false;
+let expression = ['0'];
+let isLastElementDigit = true;
 let isLastElementOperation = false;
 let resetExpression = false;
 for (let button of buttons) {
@@ -64,7 +64,7 @@ function display(e) {
     if (e.target.classList.contains('number')) {
         // if topmost element in stack is number
         if (isLastElementDigit) {
-            if (resetExpression) {
+            if (resetExpression || expression[expression.length - 1] === '0') {
                 expression[expression.length - 1] = e.target.textContent;
                 resetExpression = false;
             }
