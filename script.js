@@ -119,12 +119,13 @@ function display(e) {
     else if (e.target.classList.contains('equals')) {
         if (expression.length === 3) {
             evaluateExpression();
+            resetExpression = true;
         }
         else {
             currentInput.textContent = expression[0];
             history.textContent = expression[0];
         }
-        resetExpression = true;
+
     }
 
     if (expression.length > 3) {
