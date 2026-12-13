@@ -142,7 +142,11 @@ function executeEquation() {
         return;
     }
 
-    answer = String(Number(answer.toPrecision(12)));
+    answer = answer.toLocaleString('en-US', {
+        useGrouping: false,
+        maximumSignificantDigits: 12
+    });
+
     expression.splice(0, 3, answer);
     console.log(`HandleExecution: ${expression}`);
 }
