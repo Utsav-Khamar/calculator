@@ -57,6 +57,9 @@ for (let operation of operations) {
 
 function handleOperation(currentOperation) {
     resetExpression = false;
+    if (expression.at(-1).endsWith('.')) {
+        expression[expression.length - 1] = expression.at(-1).slice(0, -1);
+    }
 
     if (operators.includes(expression.at(-1))) {
         expression[expression.length - 1] = currentOperation;
