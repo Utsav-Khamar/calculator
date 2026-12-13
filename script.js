@@ -16,7 +16,6 @@ function divide(num1, num2) {
 
 let currentInput = document.querySelector('.display');
 let history = document.querySelector('.history');
-let buttons = document.querySelectorAll('button');
 
 let expression = ['0'];
 let resetExpression = false;
@@ -26,13 +25,12 @@ let operators = ['+', '-', '/', '*'];
 let numbers = document.querySelectorAll('.number');
 for (let n of numbers) {
     n.addEventListener('click', (e) => {
-        handleInput(e);
+        handleInput(e.target.textContent);
         showInput();
     });
 }
 
-function handleInput(e) {
-    let currentInput = e.target.textContent;
+function handleInput(currentInput) {
 
     if (operators.includes(expression.at(-1))) {
         expression.push(currentInput);
@@ -52,14 +50,13 @@ function handleInput(e) {
 let operations = document.querySelectorAll('.operation');
 for (let operation of operations) {
     operation.addEventListener('click', (e) => {
-        handleOperation(e);
+        handleOperation(e.target.textContent);
         showInput();
     });
 }
 
-function handleOperation(e) {
+function handleOperation(currentOperation) {
     resetExpression = false;
-    let currentOperation = e.target.textContent;
 
     if (operators.includes(expression.at(-1))) {
         expression[expression.length - 1] = currentOperation;
@@ -75,11 +72,11 @@ function handleOperation(e) {
 
 let decimal = document.querySelector('.decimal-point');
 decimal.addEventListener('click', (e) => {
-    handleDecimalPoint(e);
+    handleDecimalPoint(e.target.textContent);
     showInput();
 });
 
-function handleDecimalPoint(e) {
+function handleDecimalPoint(dot) {
     if (operators.includes(expression.at(-1))) {
         expression.push('0.');
     }
@@ -89,7 +86,7 @@ function handleDecimalPoint(e) {
     }
     else {
         if (!expression.at(-1).includes('.')) {
-            expression[expression.length - 1] += e.target.textContent;
+            expression[expression.length - 1] += dot;
         }
     }
     console.log(`HandleDecimal: ${expression}`);
@@ -98,6 +95,11 @@ function handleDecimalPoint(e) {
 
 let equals = document.querySelector('.equals');
 equals.addEventListener('click', () => {
+    handleEquals();
+    showInput();
+});
+
+function handleEquals() {
     if (expression.length === 3) {
         executeEquation();
         resetExpression = true;
@@ -105,9 +107,8 @@ equals.addEventListener('click', () => {
     } else if (expression.length < 3) {
         expression.length = 1;
     }
-    showInput();
-});
 
+}
 function executeEquation() {
 
     let firstElement = parseFloat(expression[0]);
