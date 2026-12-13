@@ -157,3 +157,14 @@ function showInput() {
     currentInput.textContent = expression.at(-1);
     console.log(`ShowInput: ${expression}`);
 }
+
+let cancelButton = document.querySelector('.cancel');
+cancelButton.addEventListener('click', () => {
+    handleClear();
+    showInput();
+});
+
+function handleClear() {
+    expression = ['0'];
+    resetExpression = false;
+}
