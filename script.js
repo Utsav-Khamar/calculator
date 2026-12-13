@@ -168,3 +168,29 @@ function handleClear() {
     expression = ['0'];
     resetExpression = false;
 }
+
+let deleteButton = document.querySelector('.delete');
+deleteButton.addEventListener('click', () => {
+    handleDelete();
+    showInput();
+});
+
+function handleDelete() {
+
+    if (expression.at(-1) === 'Error') {
+        clearDisplay();
+        return;
+    }
+
+    resetExpression = false;
+
+    expression[expression.length - 1] = expression.at(-1).slice(0, -1);
+
+    if (expression.at(-1) === '' || expression.at(-1) === '-') {
+        expression.pop();
+    }
+
+    if (expression.length === 0) {
+        expression = ['0'];
+    }
+}
