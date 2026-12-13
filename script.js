@@ -181,7 +181,7 @@ deleteButton.addEventListener('click', () => {
 function handleDelete() {
 
     if (expression.at(-1) === 'Error') {
-        clearDisplay();
+        handleClear();
         return;
     }
 
@@ -197,3 +197,53 @@ function handleDelete() {
         expression = ['0'];
     }
 }
+
+
+document.addEventListener('keydown', (e) => {
+    let key = e.key;
+
+    switch (key) {
+        case '0':
+        case '1':
+        case '2':
+        case '3':
+        case '4':
+        case '5':
+        case '6':
+        case '7':
+        case '8':
+        case '9':
+            handleInput(key);
+            break;
+
+        case '+':
+        case '-':
+        case '*':
+        case '/':
+            handleOperation(key);
+            break;
+
+        case '.':
+            handleDecimalPoint(key);
+            break;
+
+        case '=':
+        case 'Enter':
+            handleEquals();
+            break;
+
+        case 'Backspace':
+            handleDelete();
+            break;
+
+        case 'Escape':
+            clearDisplay();
+            break;
+
+        default:
+            return;
+    }
+
+    e.preventDefault();
+    showInput();
+});
