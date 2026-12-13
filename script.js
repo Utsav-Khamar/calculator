@@ -120,11 +120,6 @@ function executeEquation() {
     let sign = expression[1];
     let answer;
 
-    if (secondElement === 0 && sign === '/') {
-        expression = ['Error'];
-        return;
-    }
-
     switch (sign) {
         case '+':
             answer = add(firstElement, secondElement);
@@ -142,9 +137,13 @@ function executeEquation() {
         // Optional: Code to run if no cases match
     }
 
-    answer = String(answer);
-    expression.splice(0, 3, answer);
+    if (!Number.isFinite(answer)) {
+        expression = ['Error'];
+        return;
+    }
 
+    answer = String(Number(answer.toPrecision(12)));
+    expression.splice(0, 3, answer);
     console.log(`HandleExecution: ${expression}`);
 }
 
