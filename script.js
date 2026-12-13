@@ -36,7 +36,7 @@ function handleInput(currentInput) {
         expression.push(currentInput);
     }
     else {
-        if (expression.at(-1) === '0' || resetExpression) {
+        if (expression.at(-1) === '0' || resetExpression || isNaN(expression.at(-1))) {
             expression[expression.length - 1] = currentInput;
             resetExpression = false;
         }
@@ -61,9 +61,13 @@ function handleOperation(currentOperation) {
     if (operators.includes(expression.at(-1))) {
         expression[expression.length - 1] = currentOperation;
     }
-    else {
+    else if (!isNaN(expression.at(-1))) {
         if (expression.length === 3) {
             executeEquation();
+            if (isNaN(expression.at(-1))) {
+                console.log('Error hit');
+                return;
+            }
         }
         expression.push(currentOperation);
     }
@@ -80,7 +84,7 @@ function handleDecimalPoint(dot) {
     if (operators.includes(expression.at(-1))) {
         expression.push('0.');
     }
-    else if (resetExpression) {
+    else if (resetExpression || isNaN(expression.at(-1))) {
         expression[expression.length - 1] = '0.';
         resetExpression = false;
     }
@@ -115,6 +119,11 @@ function executeEquation() {
     let secondElement = parseFloat(expression[2]);
     let sign = expression[1];
     let answer;
+
+    if (secondElement === 0 && sign === '/') {
+        expression = ['Error'];
+        return;
+    }
 
     switch (sign) {
         case '+':
