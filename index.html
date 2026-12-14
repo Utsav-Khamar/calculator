@@ -4,58 +4,67 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculator</title>
+
+    <title>Numerica | Calculator</title>
 
     <link rel="stylesheet" href="./style.css">
-    <script src="script.js" defer></script>
+    <script src="./script.js" defer></script>
 </head>
 
 <body>
     <main class="calculator">
+
+        <!-- Calculator branding -->
         <div class="branding">
             <h1>Numerica.</h1>
             <span>MODEL 01</span>
         </div>
 
+        <!-- Expression history and current input -->
         <div class="screen">
             <p class="history">0</p>
             <div class="display">0</div>
         </div>
 
+        <!-- Calculator keypad -->
         <div class="keypad">
+
+            <!-- Clear and delete controls -->
             <div class="row">
-                <button class="cancel">AC</button>
-                <button class="delete">DEL</button>
+                <button class="cancel" aria-label="All clear">AC</button>
+                <button class="delete" aria-label="Delete last character">DEL</button>
             </div>
 
+            <!-- Numeric and arithmetic keys -->
             <div class="row">
                 <button class="number">7</button>
                 <button class="number">8</button>
                 <button class="number">9</button>
-                <button class="operation">/</button>
+                <button class="operation" aria-label="Divide">/</button>
             </div>
 
             <div class="row">
                 <button class="number">4</button>
                 <button class="number">5</button>
                 <button class="number">6</button>
-                <button class="operation">*</button>
+                <button class="operation" aria-label="Multiply">*</button>
             </div>
 
             <div class="row">
                 <button class="number">1</button>
                 <button class="number">2</button>
                 <button class="number">3</button>
-                <button class="operation">-</button>
+                <button class="operation" aria-label="Subtract">-</button>
             </div>
 
             <div class="row">
                 <button class="number">0</button>
-                <button class="decimal-point">.</button>
-                <button class="equals">=</button>
-                <button class="operation">+</button>
+                <button class="decimal-point" aria-label="Decimal point">.</button>
+                <button class="equals" aria-label="Equals">=</button>
+                <button class="operation" aria-label="Add">+</button>
             </div>
         </div>
-
     </main>
 </body>
+
+</html>
