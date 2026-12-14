@@ -177,7 +177,7 @@ function executeEquation() {
 
 function showInput() {
     history.textContent = expression.join('');
-    currentInput.textContent = expression.at(-1);
+    currentInput.textContent = expression.at(2) ?? expression.at(0);
     console.log(`ShowInput: ${expression}`);
 }
 
