@@ -149,7 +149,7 @@ function executeEquation() {
     }
 
 
-    formattedAnswer = answer.toLocaleString('en-US', {
+    let formattedAnswer = answer.toLocaleString('en-US', {
         useGrouping: false,
         maximumSignificantDigits: 12
     });
@@ -199,7 +199,7 @@ function handleDelete() {
         expression.pop();
     }
 
-    if (expression.length === 0) {
+    if (expression.length === 0 || expression.at(-1) === '-0') {
         expression = ['0'];
     }
 
@@ -210,6 +210,9 @@ function handleDelete() {
 
 
 document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) {
+        return;
+    }
     let key = e.key;
 
     switch (key) {
@@ -247,7 +250,7 @@ document.addEventListener('keydown', (e) => {
             break;
 
         case 'Escape':
-            clearDisplay();
+            handleClear();
             break;
 
         default:
