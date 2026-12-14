@@ -227,53 +227,48 @@ button:active {
 }
 
 /* Precision disclaimer below the calculator */
-
 .precision-note {
     flex-shrink: 0;
 
-    font-size: 0.75rem;
-    color: #8a8175;
+    font-size: 1.3svh;
+    color: #756b5e;
     text-align: center;
     max-width: 90%;
-    margin: 16px 0 0;
+    margin: 1.6svh 0 0;
     line-height: 1.5;
 }
 
 /* Page footer */
-
 footer {
     flex-shrink: 0;
 
-    padding: 12px;
+    padding: 1.2svh;
     text-align: center;
-    font-size: 0.75rem;
-    color: #8a8175;
+    font-size: 1.3svh;
+    color: #756b5e;
 }
 
 /* Align footer credits and links horizontally */
-
 .footer-links {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 8px;
+    flex-wrap: wrap;
+    gap: 0.8svh;
 }
 
 /* Spacing for the project acknowledgement */
-
 footer p {
-    margin: 6px 0 0;
+    margin: 0.6svh 0 0;
 }
 
 /* Keep links consistent with the footer's appearance */
-
 footer a {
     color: inherit;
     text-decoration: none;
 }
 
 /* Underline footer links on hover */
-
 footer a:hover {
     text-decoration: underline;
 }
