@@ -13,63 +13,91 @@
 </head>
 
 <body>
-    <main class="calculator">
 
-        <!-- Calculator branding -->
-        <div class="branding">
-            <h1>Numerica.</h1>
-            <span>MODEL 01</span>
+    <!-- Main content area -->
+    <main>
+
+        <!-- Calculator body -->
+        <div class="calculator">
+
+            <!-- Calculator branding -->
+            <div class="branding">
+                <h1>Numerica.</h1>
+                <span>MODEL 01</span>
+            </div>
+
+            <!-- Expression history and current input -->
+            <div class="screen">
+                <p class="history">0</p>
+                <div class="display">0</div>
+            </div>
+
+            <!-- Calculator keypad -->
+            <div class="keypad">
+
+                <!-- Clear and delete controls -->
+                <div class="row">
+                    <button class="cancel" aria-label="All clear">AC</button>
+                    <button class="delete" aria-label="Delete last character">DEL</button>
+                </div>
+
+                <!-- Numeric and arithmetic keys -->
+                <div class="row">
+                    <button class="number">7</button>
+                    <button class="number">8</button>
+                    <button class="number">9</button>
+                    <button class="operation" aria-label="Divide">/</button>
+                </div>
+
+                <div class="row">
+                    <button class="number">4</button>
+                    <button class="number">5</button>
+                    <button class="number">6</button>
+                    <button class="operation" aria-label="Multiply">*</button>
+                </div>
+
+                <div class="row">
+                    <button class="number">1</button>
+                    <button class="number">2</button>
+                    <button class="number">3</button>
+                    <button class="operation" aria-label="Subtract">-</button>
+                </div>
+
+                <div class="row">
+                    <button class="number">0</button>
+                    <button class="decimal-point" aria-label="Decimal point">.</button>
+                    <button class="equals" aria-label="Equals">=</button>
+                    <button class="operation" aria-label="Add">+</button>
+                </div>
+
+            </div>
         </div>
 
-        <!-- Expression history and current input -->
-        <div class="screen">
-            <p class="history">0</p>
-            <div class="display">0</div>
-        </div>
+        <!-- Calculation precision disclaimer -->
+        <p class="precision-note">
+            Results are subject to floating-point precision and rounding limitations.
+        </p>
 
-        <!-- Calculator keypad -->
-        <div class="keypad">
-
-            <!-- Clear and delete controls -->
-            <div class="row">
-                <button class="cancel" aria-label="All clear">AC</button>
-                <button class="delete" aria-label="Delete last character">DEL</button>
-            </div>
-
-            <!-- Numeric and arithmetic keys -->
-            <div class="row">
-                <button class="number">7</button>
-                <button class="number">8</button>
-                <button class="number">9</button>
-                <button class="operation" aria-label="Divide">/</button>
-            </div>
-
-            <div class="row">
-                <button class="number">4</button>
-                <button class="number">5</button>
-                <button class="number">6</button>
-                <button class="operation" aria-label="Multiply">*</button>
-            </div>
-
-            <div class="row">
-                <button class="number">1</button>
-                <button class="number">2</button>
-                <button class="number">3</button>
-                <button class="operation" aria-label="Subtract">-</button>
-            </div>
-
-            <div class="row">
-                <button class="number">0</button>
-                <button class="decimal-point" aria-label="Decimal point">.</button>
-                <button class="equals" aria-label="Equals">=</button>
-                <button class="operation" aria-label="Add">+</button>
-            </div>
-        </div>
     </main>
 
-    <p class="precision-note">
-        Results are subject to floating-point precision and rounding limitations.
-    </p>
+    <!-- Page footer -->
+    <footer>
+        <div class="footer-links">
+            <span>Built by Utsav Khamar</span>
+            <span>·</span>
+            <a href="https://github.com/Utsav-Khamar/calculator" target="_blank" rel="noopener noreferrer">
+                GitHub
+            </a>
+        </div>
+
+        <p>
+            A project from
+            <a href="https://www.theodinproject.com/" target="_blank" rel="noopener noreferrer">
+                The Odin Project
+            </a>
+        </p>
+    </footer>
+
 </body>
 
 </html>
