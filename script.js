@@ -41,7 +41,11 @@ function handleInput(currentInput) {
             resetExpression = false;
         }
         else {
-            expression[expression.length - 1] += currentInput;
+            let digitCount = expression.at(-1).replace(/[.-]/g, '').length;
+
+            if (digitCount < 12) {
+                expression[expression.length - 1] += currentInput;
+            }
         }
     }
     console.log(`HandleInput: ${expression}`);
@@ -109,11 +113,10 @@ equals.addEventListener('click', () => {
 function handleEquals() {
     if (expression.length === 3) {
         executeEquation();
-        resetExpression = true;
-
     } else if (expression.length < 3) {
         expression.length = 1;
     }
+    resetExpression = true;
 
 }
 function executeEquation() {
@@ -145,12 +148,17 @@ function executeEquation() {
         return;
     }
 
-    answer = answer.toLocaleString('en-US', {
+
+    formattedAnswer = answer.toLocaleString('en-US', {
         useGrouping: false,
         maximumSignificantDigits: 12
     });
 
-    expression.splice(0, 3, answer);
+    if (formattedAnswer.replace(/[.-]/g, '').length > 12) {
+        formattedAnswer = answer.toExponential(6);
+    }
+
+    expression.splice(0, 3, formattedAnswer);
     console.log(`HandleExecution: ${expression}`);
 }
 
@@ -180,12 +188,10 @@ deleteButton.addEventListener('click', () => {
 
 function handleDelete() {
 
-    if (expression.at(-1) === 'Error') {
+    if (resetExpression || expression.at(-1) === 'Error' || expression.at(-1).includes('e')) {
         handleClear();
         return;
     }
-
-    resetExpression = false;
 
     expression[expression.length - 1] = expression.at(-1).slice(0, -1);
 
@@ -195,6 +201,10 @@ function handleDelete() {
 
     if (expression.length === 0) {
         expression = ['0'];
+    }
+
+    if (expression.at(-1).includes('e')) {
+        resetExpression = true;
     }
 }
 
