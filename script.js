@@ -19,6 +19,7 @@ let history = document.querySelector('.history');
 
 let expression = ['0'];
 let resetExpression = false;
+let preciseAnswer = null;
 
 let operators = ['+', '-', '/', '*'];
 
@@ -31,6 +32,9 @@ for (let n of numbers) {
 }
 
 function handleInput(currentInput) {
+    if (expression.length === 1) {
+        preciseAnswer = null;
+    }
 
     if (operators.includes(expression.at(-1))) {
         expression.push(currentInput);
@@ -92,11 +96,17 @@ function handleDecimalPoint(dot) {
         expression.push('0.');
     }
     else if (resetExpression || isNaN(expression.at(-1))) {
+        if (expression.length === 1) {
+            preciseAnswer = null;
+        }
         expression[expression.length - 1] = '0.';
         resetExpression = false;
     }
     else {
         if (!expression.at(-1).includes('.')) {
+            if (expression.length === 1) {
+                preciseAnswer = null;
+            }
             expression[expression.length - 1] += dot;
         }
     }
@@ -121,7 +131,7 @@ function handleEquals() {
 }
 function executeEquation() {
 
-    let firstElement = parseFloat(expression[0]);
+    let firstElement = preciseAnswer ?? parseFloat(expression[0]);
     let secondElement = parseFloat(expression[2]);
     let sign = expression[1];
     let answer;
@@ -144,10 +154,12 @@ function executeEquation() {
     }
 
     if (!Number.isFinite(answer)) {
+        preciseAnswer = null;
         expression = ['Error'];
         return;
     }
 
+    preciseAnswer = answer;
 
     let formattedAnswer = answer.toLocaleString('en-US', {
         useGrouping: false,
@@ -178,6 +190,7 @@ cancelButton.addEventListener('click', () => {
 function handleClear() {
     expression = ['0'];
     resetExpression = false;
+    preciseAnswer = null;
 }
 
 let deleteButton = document.querySelector('.delete');
@@ -192,6 +205,9 @@ function handleDelete() {
         handleClear();
         return;
     }
+    if (expression.length === 1) {
+        preciseAnswer = null;
+    }
 
     expression[expression.length - 1] = expression.at(-1).slice(0, -1);
 
@@ -200,10 +216,10 @@ function handleDelete() {
     }
 
     if (expression.length === 0 || expression.at(-1) === '-0') {
-        expression = ['0'];
+        handleClear();
     }
 
-    if (expression.at(-1).includes('e')) {
+    if (expression.length === 1 && preciseAnswer !== null) {
         resetExpression = true;
     }
 }
