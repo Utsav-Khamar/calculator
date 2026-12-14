@@ -10,6 +10,7 @@ body {
     height: 100svh;
 
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
 
@@ -199,6 +200,15 @@ button:hover {
 button:active {
     transform: translateY(0.9cqw);
     border-bottom-width: 0.3cqw;
+}
+
+.precision-note {
+    font-size: 0.75rem;
+    color: #8a8175;
+    text-align: center;
+    max-width: 90%;
+    margin: 16px 0 0;
+    line-height: 1.5;
 }
 
 @media (max-width: 600px) {
