@@ -194,38 +194,47 @@ function handleDelete() {
 ========================= */
 
 function executeEquation() {
-    // Use the unrounded previous result when chaining calculations.
+    // Preserve the available precision from previous calculations.
     const firstElement = preciseAnswer ?? parseFloat(expression[0]);
     const secondElement = parseFloat(expression[2]);
     const sign = expression[1];
 
     let answer;
 
+    // Perform the selected arithmetic operation.
     switch (sign) {
         case '+':
             answer = add(firstElement, secondElement);
             break;
-
         case '-':
             answer = subtract(firstElement, secondElement);
             break;
-
         case '/':
             answer = divide(firstElement, secondElement);
             break;
-
         case '*':
             answer = multiply(firstElement, secondElement);
             break;
     }
 
-    // Handle invalid or non-finite results, including division by zero.
+    // Handle invalid or overflowing results.
     if (!Number.isFinite(answer)) {
         preciseAnswer = null;
         expression = ['Error'];
         return;
     }
 
+    // Correct potential near-zero floating-point cancellation errors.
+    if (sign === '+' || sign === '-') {
+        const tolerance = 4 * Number.EPSILON *
+            Math.max(Math.abs(firstElement), Math.abs(secondElement));
+
+        if (Math.abs(answer) <= tolerance) {
+            answer = 0;
+        }
+    }
+
+    // Preserve the corrected result for subsequent calculations.
     preciseAnswer = answer;
 
     // Format the displayed result to a maximum of 12 significant digits.
@@ -234,15 +243,14 @@ function executeEquation() {
         maximumSignificantDigits: 12
     });
 
-    // Use scientific notation when the formatted result exceeds the digit limit.
+    // Use scientific notation if the formatted result exceeds the digit limit.
     if (formattedAnswer.replace(/[.-]/g, '').length > 12) {
         formattedAnswer = answer.toExponential(6);
     }
 
-    // Replace the evaluated expression with its result.
+    // Replace the evaluated expression with the formatted result.
     expression.splice(0, 3, formattedAnswer);
 }
-
 function showInput() {
     history.textContent = expression.join('');
     // Display the second operand if available; otherwise, display the first.
